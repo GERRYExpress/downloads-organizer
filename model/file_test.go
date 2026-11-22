@@ -1,4 +1,4 @@
-package main
+package model_test
 
 import (
 	"downloads-organizer/model"
@@ -8,18 +8,20 @@ import (
 const nonSpecialName = "MyNewFile"
 const specialName = "my-Special.new.file"
 
-func TestConvertToType(t *testing.T) {
+func TestNameToFile(t *testing.T) {
 	t.Run("Non-special string name", func(t *testing.T) {
-		want := model.NewFile(nonSpecialName, ".exe")
-		got := ConvertToType(nonSpecialName + ".exe")
+		file := model.NewFile(nonSpecialName, ".exe")
+		want := file
+		got := model.NameToFile(nonSpecialName + ".exe")
 
 		if want != got {
 			t.Fatalf("got %q, want %q", got, want)
 		}
 	})
 	t.Run("Special string name", func(t *testing.T) {
-		want := model.NewFile(specialName, ".xlsx")
-		got := ConvertToType(specialName + ".xlsx")
+		file := model.NewFile(specialName, ".xlsx")
+		want := file
+		got := model.NameToFile(specialName + ".xlsx")
 
 		if want != got {
 			t.Fatalf("got %q, want %q", got, want)
