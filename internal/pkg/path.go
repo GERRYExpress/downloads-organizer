@@ -27,6 +27,7 @@ func GetDownloadPath() string {
 }
 
 // Create folders with extension name e.g. ".exe", ".pdf"
+// Moves
 func OrganizeFiles(r Reader, w Writer) {
 	downloadpath := r.GetDownloadPath()
 	files := model.ReadFiles(downloadpath)
@@ -46,7 +47,7 @@ func Mkdir(extension model.Extension, r Reader) string {
 	path := filepath.Join(downloadpath, string(extension))
 	err := os.Mkdir(path, os.ModeDir)
 	if err != nil {
-		log.Fatalf("An error occurred: %w", err)
+		log.Fatalf("An error occurred: %e", err)
 	}
 	return path
 }
@@ -54,6 +55,6 @@ func Mkdir(extension model.Extension, r Reader) string {
 func MoveFile(from, to string) {
 	err := os.Rename(from, to)
 	if err != nil {
-		log.Fatalf("An error occurred: %w", err)
+		log.Fatalf("An error occurred: %e", err)
 	}
 }
